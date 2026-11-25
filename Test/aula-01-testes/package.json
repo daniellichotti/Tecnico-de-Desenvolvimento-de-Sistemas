@@ -1,0 +1,21 @@
+{
+  "name": "aula-01-testes",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest",
+    "dev": "node --watch src/sum.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "vitest": "^5.1.1"
+  },
+  "dependencies": {
+    "mathjs": "^15.3.0",
+    "mathjs-simple-integral": "^0.1.1"
+  }
+}
