@@ -1,0 +1,195 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Users-API Collection
+meta:
+  id: wrk_1133a4e805d84064ab3a8e81f034d20f
+  created: 1793745369111
+  modified: 1793745369111
+  description: ""
+collection:
+  - url: http://127.0.0.1:3003/users/4
+    name: Delete by ID
+    meta:
+      id: req_50bce98f16de4162904901f2e8aed4b0
+      created: 1793745388109
+      modified: 1793831022803
+      isPrivate: false
+      description: ""
+      sortKey: -1793745388109
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://127.0.0.1:3003/users/123e4567-e89b-12d3-a456-426614174000
+    name: Get One
+    meta:
+      id: req_6dc340a1ce1c4c7db182e246881b5309
+      created: 1793746082989
+      modified: 1793837481069
+      isPrivate: false
+      description: ""
+      sortKey: -1793485693009.5
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://127.0.0.1:3003/users
+    name: Create User
+    meta:
+      id: req_819108e29a5743f79e5fbf3743db8627
+      created: 1793746850082
+      modified: 1794265982931
+      isPrivate: false
+      description: ""
+      sortKey: -1793355845459.75
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        { 
+        	"name": "Gabriel Pedro", 
+        	"email": "gabrielpedro@yahoo.com", 
+        	"password": "33402"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://127.0.0.1:3003/users
+    name: Get All
+    meta:
+      id: req_81529e35fb284364862b3bfbf29367b3
+      created: 1793748639412
+      modified: 1794264877214
+      isPrivate: false
+      description: ""
+      sortKey: -1793420769234.625
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://127.0.0.1:3003/users/1
+    name: Put User
+    meta:
+      id: req_686f510e89874c9d96344b542175fcd8
+      created: 1793749351683
+      modified: 1793831238620
+      isPrivate: false
+      description: ""
+      sortKey: -1793290921684.875
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        { 
+        	"id": "1",
+        	"createdAt": "20-20-20",
+        	"name": "Lucao", 
+        	"email": "lucao_da_night@yahoo.com", 
+        	"password": "000"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://127.0.0.1:3003/users/1
+    name: Patch User
+    meta:
+      id: req_8602a41c354049afb60289bd9f68637e
+      created: 1793750021764
+      modified: 1793831359211
+      isPrivate: false
+      description: ""
+      sortKey: -1793258459797.4375
+    method: PATCH
+    body:
+      mimeType: application/json
+      text: |-
+        { 
+        	"password": "firjan@sesiSenai2112"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8000/equip
+    name: test gustav
+    meta:
+      id: req_fdf4b1de7d4f4cdd828b158103dd711c
+      created: 1795472418301
+      modified: 1795557784902
+      isPrivate: false
+      description: ""
+      sortKey: -1793323383572.3125
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        { 
+        	"id": "123",
+        	"name": "arroz",
+        	"category": "comida",
+        	"ns": "123",
+        	"acquisition_date": "123",
+        	"available": true
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_607c8562cee91cd9061305e028d59f108933fb87
+    created: 1793745369124
+    modified: 1793745369124
+environments:
+  name: Base Environment
+  meta:
+    id: env_607c8562cee91cd9061305e028d59f108933fb87
+    created: 1793745369119
+    modified: 1793745369119
+    isPrivate: false

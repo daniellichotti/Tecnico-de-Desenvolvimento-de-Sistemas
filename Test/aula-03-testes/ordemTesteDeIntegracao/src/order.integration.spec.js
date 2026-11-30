@@ -12,10 +12,19 @@ describe('GET /orders (Integração)', () => {
         await app.ready()
     })
 
-    it('testa se o endpoint retorna uma lista de ordens', async () => {
+    it('GET /orders', async () => {
         const response = await request(app.server).get('/orders')
 
         expect(response.status).toBe(200)
         expect(response.body).toEqual(orders)
+    })
+
+    it('POST /orders', async () => {
+        const payload = { id: orders.length + 1, price: 399.00 }
+
+        const response = await request(app.server).post('/orders').send(payload)
+        
+        expect(response.status).toBe(201)
+        expect(response.body).toMatchObject(payload)
     })
 })
