@@ -1,0 +1,18 @@
+{
+  "name": "calculardescontotesteunitario",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest",
+    "dev": "node --watch src/discount.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@vitest/ui": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}
