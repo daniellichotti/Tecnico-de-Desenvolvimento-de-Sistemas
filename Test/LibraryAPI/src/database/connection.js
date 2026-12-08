@@ -1,15 +1,13 @@
-import mysql from 'mysql2/promise'
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
+import { PrismaClient  } from "../../generated/prisma/client.ts";
 
-export const db = await mysql.createConnection({
-    host: "localhost",
-    port: 3307,
-    user: "root",
-    password: "123",
-    database: "library-db",
+const adapter = new PrismaMariaDb({
+    host: 'localhost',
+    port: 3308,
+    user: 'root',
+    password: 'root',
+    database: 'library',
     allowPublicKeyRetrieval: true,
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0
 })
 
-console.log("Conectado ao MySQL!")
+export const prisma = new PrismaClient({ adapter })

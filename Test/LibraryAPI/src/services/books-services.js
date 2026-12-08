@@ -1,8 +1,7 @@
-import { db } from '../database/connection.js'
-import { v4 } from 'uuid'
+import { prisma } from '../database/connection.js'
 
 export async function listAllBooksService() {
-    const [ books ] = await db.query("SELECT * FROM books")
+    const books = await prisma.books.findMany()
 
     return books
 }
@@ -10,9 +9,9 @@ export async function listAllBooksService() {
 export async function createBookService(body) {
     const { title, author, year, genre, available } = body
 
-    const insertQuery = "INSERT INTO books (id, title, author, year, genre, available) VALUES (?, ?, ?, ?, ?, ?)"
-
-    const [ book ] = await db.query(insertQuery, [v4(), title, author, year, genre, available])
+    const book = await prisma.books.create({
+        data: { title, author, year, genre, available }
+    })
 
     return book
 }
@@ -20,18 +19,18 @@ export async function createBookService(body) {
 export async function updateBookService(id, body) {
     const { title, author, year, genre, available } = body
 
-    const insertQuery = "UPDATE books SET title = ?, author = ?, year = ?, genre = ?, available = ? WHERE id = ?"
-
-    const [ book ] = await db.query(insertQuery, [title, author, year, genre, available, id])
+    const book = await prisma.books.update({
+        where: { id },
+        data: { title, author, year, genre, available }
+    })
 
     return book
 }
 
 export async function deleteBookService(id) {
-
-    const insertQuery = "DELETE FROM books WHERE id = ?"
-
-    const [ book ] = await db.query(insertQuery, [id])
+    const book = await prisma.books.delete({
+        where: { id }
+    })
 
     return book
 }
