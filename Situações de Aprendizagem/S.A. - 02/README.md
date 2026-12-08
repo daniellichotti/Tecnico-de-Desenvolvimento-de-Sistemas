@@ -3,7 +3,7 @@
 **Teste de Sistemas (TEC0125.02) · Estudo de caso: ReservaFácil**
 
 > Para cada exercício, escreva o arquivo de teste completo: imports, `describe` e `it`. Use **Vitest** e siga o padrão **AAA** (Arrange, Act, Assert).
-> Ferramentas: **Vitest** (unitário) · **Supertest** (API) · **React Testing Library + user-event** (componentes).
+> Ferramentas: **Vitest** (unitário) · **Supertest** (testes de integração da API em Fastify) · **React Testing Library + user-event** (componentes).
 
 | Nº | Tema | Técnica / ferramenta |
 |---|---|---|
@@ -12,9 +12,9 @@
 | 3 | Estacionamento | tabela de decisão · `it.each` |
 | 4 | Do caso de teste ao código | roteiro → teste automatizado |
 | 5 | Horário de check-in | achar o defeito, provar com testes e corrigir |
-| 6 | Cadastro de hóspede | API (POST) · Supertest |
-| 7 | Cancelamento de reserva | API (DELETE) · Supertest |
-| 8 | Período da reserva | API · achar o defeito, provar e corrigir |
+| 6 | Cadastro de hóspede | integração · API Fastify (POST) · Supertest |
+| 7 | Cancelamento de reserva | integração · API Fastify (DELETE) · Supertest |
+| 8 | Período da reserva | integração · API Fastify · achar o defeito, provar e corrigir |
 | 9 | Aceite dos termos | componente React · botão habilitado/desabilitado |
 | 10 | Contador de hóspedes | componente React · limites mínimo e máximo |
 
@@ -126,27 +126,28 @@ c) Corrija a função e diga qual teste falhava antes da correção.
 
 ```js
 // src/hospedesApp.js
-import express from 'express'
+import Fastify from 'fastify'
 
-export const app = express()
-app.use(express.json())
+export const app = Fastify()
 
 let proximoId = 1
 
-app.post('/api/hospedes', (req, res) => {
-  const { nome, email } = req.body
-  if (!nome) return res.status(400).json({ erro: 'Nome obrigatório' })
+app.post('/api/hospedes', async (request, reply) => {
+  const { nome, email } = request.body
+  if (!nome) return reply.code(400).send({ erro: 'Nome obrigatório' })
   if (!email || !email.includes('@'))
-    return res.status(400).json({ erro: 'E-mail inválido' })
-  res.status(201).json({ id: proximoId++, nome, email })
+    return reply.code(400).send({ erro: 'E-mail inválido' })
+  return reply.code(201).send({ id: proximoId++, nome, email })
 })
 ```
 
-Escreva os testes com **Vitest + Supertest** para **três cenários**:
+Escreva os testes de integração com **Vitest + Supertest** para **três cenários**:
 
 1. dados corretos → status 201, com o `nome` no corpo e um `id` definido;
 2. sem nome → status 400 e mensagem `'Nome obrigatório'`;
 3. e-mail sem `@` → status 400 e mensagem `'E-mail inválido'`.
+
+> Dica: com Fastify, chame `await app.ready()` antes dos testes (no `beforeAll`) e passe `app.server` para o Supertest: `request(app.server)`. Não é preciso `listen`. Feche o app no fim com `app.close()`.
 
 ---
 
@@ -154,21 +155,21 @@ Escreva os testes com **Vitest + Supertest** para **três cenários**:
 
 ```js
 // src/cancelarApp.js
-import express from 'express'
+import Fastify from 'fastify'
 
-export const app = express()
+export const app = Fastify()
 
 const reservas = [{ id: 1, quarto: 12 }, { id: 2, quarto: 15 }]
 
-app.delete('/api/reservas/:id', (req, res) => {
-  const i = reservas.findIndex((r) => r.id === Number(req.params.id))
-  if (i === -1) return res.status(404).json({ erro: 'Reserva não encontrada' })
+app.delete('/api/reservas/:id', async (request, reply) => {
+  const i = reservas.findIndex((r) => r.id === Number(request.params.id))
+  if (i === -1) return reply.code(404).send({ erro: 'Reserva não encontrada' })
   reservas.splice(i, 1)
-  res.status(204).send()
+  return reply.code(204).send()
 })
 ```
 
-Escreva os testes com **Vitest + Supertest**:
+Escreva os testes de integração com **Vitest + Supertest**:
 
 1. cancelar a reserva 1 → status **204**;
 2. cancelar a reserva 1 **de novo** → status **404**, porque ela já foi removida;
@@ -184,22 +185,21 @@ Regra RN18: se a data de **check-out não for depois** da data de **check-in**, 
 
 ```js
 // src/periodoApp.js
-import express from 'express'
+import Fastify from 'fastify'
 import { calcularTotal } from './reservas.js'
 
-export const app = express()
-app.use(express.json())
+export const app = Fastify()
 
 const DIA = 24 * 60 * 60 * 1000
 
-app.post('/api/reservas', (req, res) => {
-  const checkin = new Date(req.body.checkin)
-  const checkout = new Date(req.body.checkout)
+app.post('/api/reservas', async (request, reply) => {
+  const checkin = new Date(request.body.checkin)
+  const checkout = new Date(request.body.checkout)
   if (checkin < new Date())
-    return res.status(400).json({ erro: 'Data no passado' })
+    return reply.code(400).send({ erro: 'Data no passado' })
   const noites = (checkout - checkin) / DIA
   const total = calcularTotal(262.5, noites)
-  res.status(201).json({ quarto: req.body.quarto, total })
+  return reply.code(201).send({ quarto: request.body.quarto, total })
 })
 ```
 
@@ -269,7 +269,3 @@ Escreva os testes, aplicando **valor limite** na interface:
 2. clicar em **Remover hóspede** com 1 hóspede continua mostrando **"Hóspedes: 1"** (limite mínimo);
 3. clicar **3 vezes** em Adicionar mostra **"Hóspedes: 4"**;
 4. clicar **5 vezes** em Adicionar continua mostrando **"Hóspedes: 4"** (limite máximo).
-
----
----
-
